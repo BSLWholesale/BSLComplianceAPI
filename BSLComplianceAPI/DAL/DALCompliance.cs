@@ -629,21 +629,23 @@ namespace BSLComplianceAPI.DAL
 
                 SqlCommand cmd = new SqlCommand("USP_Compliance", Con);
                 cmd.CommandType = CommandType.StoredProcedure;
-                
-                if (objReq.HandleBy != null || objReq.HandleBy != 0)
-                {
-                    cmd.Parameters.AddWithValue("@HandleBy", objReq.HandleBy);
-                    cmd.Parameters.AddWithValue("@QueryType", "FetchHandleByComplianceList");
-                }
-                else if (objReq.ResponsibleEmpld != null || objReq.ResponsibleEmpld != 0)
-                {
-                    cmd.Parameters.AddWithValue("@ResponsibleEmpld", objReq.ResponsibleEmpld);
-                    cmd.Parameters.AddWithValue("@QueryType", "FetchRespByComplianceList");
-                }
-                else
-                {
+                cmd.Parameters.AddWithValue("@EmpId", objReq.EmpId);
+                cmd.Parameters.AddWithValue("@QueryType", "FetchHandleByRespByComplianceList");
 
-                }
+                //if (objReq.HandleBy != null || objReq.HandleBy != 0)
+                //{
+                //    cmd.Parameters.AddWithValue("@HandleBy", objReq.HandleBy);
+                //    cmd.Parameters.AddWithValue("@QueryType", "FetchHandleByComplianceList");
+                //}
+                //else if (objReq.ResponsibleEmpld != null || objReq.ResponsibleEmpld != 0)
+                //{
+                //    cmd.Parameters.AddWithValue("@ResponsibleEmpld", objReq.ResponsibleEmpld);
+                //    cmd.Parameters.AddWithValue("@QueryType", "FetchRespByComplianceList");
+                //}
+                //else
+                //{
+
+                //}
 
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataSet ds = new DataSet();

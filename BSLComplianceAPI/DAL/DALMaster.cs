@@ -50,6 +50,33 @@ namespace BSLComplianceAPI.DAL
                         obj.CreatedOn = Convert.ToString(ds.Tables[0].Rows[i]["CreatedOn"]);
                         obj.ActiveStatus = Convert.ToBoolean(ds.Tables[0].Rows[i]["Active"]);
                         obj.Location = Convert.ToString(ds.Tables[0].Rows[i]["Location"]);
+                        
+                        if (ds.Tables[0].Rows[i]["UDId"] == DBNull.Value)
+                        {
+                            obj.UnitDepartmentId = 0;
+                        }
+                        else
+                        {
+                            obj.UnitDepartmentId = Convert.ToInt32(ds.Tables[0].Rows[i]["UDId"]);
+                        }
+
+                        if (ds.Tables[0].Rows[i]["UnitName"] == null)
+                        {
+                            obj.UnitName = string.Empty;
+                        }
+                        else
+                        {
+                            obj.UnitName = Convert.ToString(ds.Tables[0].Rows[i]["UnitName"]);
+                        }
+
+                        if (ds.Tables[0].Rows[i]["DepartmentName"] == null)
+                        {
+                            obj.DepartmentName = string.Empty;
+                        }
+                        else
+                        {
+                            obj.DepartmentName = Convert.ToString(ds.Tables[0].Rows[i]["DepartmentName"]);
+                        }
 
                         obj.vErrorCode = 200;
                         obj.vErrorMsg = "Success";
@@ -150,7 +177,22 @@ namespace BSLComplianceAPI.DAL
                 if (String.IsNullOrWhiteSpace(objReq.DocDescription))
                 {
                     objResp.vErrorCode = 300;
-                    objResp.DocDescription = "Please Enter the Document Description";
+                    objResp.vErrorMsg = "Please Enter the Document Description";
+                }
+                else if (objReq.UnitDepartmentId == null || objReq.UnitDepartmentId == 0)
+                {
+                    objResp.vErrorCode = 300;
+                    objResp.vErrorMsg = "Select the Unit Department ID";
+                }
+                else if (String.IsNullOrWhiteSpace(objReq.UnitName))
+                {
+                    objResp.vErrorCode = 300;
+                    objResp.vErrorMsg = "Select the Unit Name";
+                }
+                else if (String.IsNullOrWhiteSpace(objReq.DepartmentName))
+                {
+                    objResp.vErrorCode = 300;
+                    objResp.vErrorMsg = "Select the Department Name";
                 }
                 else
                 {
@@ -162,6 +204,9 @@ namespace BSLComplianceAPI.DAL
                     SqlCommand cmd = new SqlCommand("USP_Master", Con);
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@DocDescription", objReq.DocDescription);
+                    cmd.Parameters.AddWithValue("@UDId", objReq.UnitDepartmentId);
+                    cmd.Parameters.AddWithValue("@UnitName", objReq.UnitName);
+                    cmd.Parameters.AddWithValue("@DepartmentName", objReq.DepartmentName);
                     cmd.Parameters.AddWithValue("@CreatedBy", objReq.CreatedBy);
                     cmd.Parameters.AddWithValue("@QueryType", "InsertNewDoc");
 

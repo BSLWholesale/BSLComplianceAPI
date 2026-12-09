@@ -29,6 +29,7 @@ namespace BSLComplianceAPI.Models
         public string LastAlertCreated { get; set; }
         public Int32 CreatedBy { get; set; }
         public string CreatedOn { get; set; }
+        public string CreatedByName { get; set; }
         public Int32 ModifiedBy { get; set; }
         public string ModifiedOn { get; set; }
         public string SearchKeyword { get; set; }

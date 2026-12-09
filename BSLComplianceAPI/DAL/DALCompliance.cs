@@ -534,6 +534,7 @@ namespace BSLComplianceAPI.DAL
                     objResp.L2EmpID = Convert.ToInt32(ds.Tables[0].Rows[0]["L2EmpID"]);
                     objResp.DocRemarks = Convert.ToString(ds.Tables[0].Rows[0]["DocRemarks"]);
                     objResp.LastAlertCreated = Convert.ToString(ds.Tables[0].Rows[0]["LastAlertCreated"]);
+                    objResp.CreatedByName = Convert.ToString(ds.Tables[0].Rows[0]["CreatedByName"]);
 
                     objResp.vErrorCode = 200;
                     objResp.vErrorMsg = "Success";

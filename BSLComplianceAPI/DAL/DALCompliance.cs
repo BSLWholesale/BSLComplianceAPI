@@ -704,6 +704,71 @@ namespace BSLComplianceAPI.DAL
         }
 
 
+        public List<clsCompliance> Fn_Fill_UnitIDWiseDocumentList(clsCompliance objReq)
+        {
+            var objResp = new List<clsCompliance>();
+            var obj = new clsCompliance();
+            Logger.ErrorLog(JsonConvert.SerializeObject(objReq), "Request", "Fn_Fill_UnitIDWiseDocumentList");
+            try
+            {
+                if (Con.State == ConnectionState.Broken)
+                { Con.Close(); }
+                if (Con.State == ConnectionState.Closed)
+                { Con.Open(); }
+
+                SqlCommand cmd = new SqlCommand("USP_Compliance", Con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@EmpId", objReq.EmpId);
+                cmd.Parameters.AddWithValue("@UDId", objReq.UnitDepartmentId);
+                cmd.Parameters.AddWithValue("@DepartmentName", objReq.DepartmentName);
+                cmd.Parameters.AddWithValue("@QueryType", "FillUnitIDWiseDocList");
+
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                DataSet ds = new DataSet();
+                da.Fill(ds);
+
+                int i = 0;
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    while (ds.Tables[0].Rows.Count > i)
+                    {
+                        obj = new clsCompliance();
+                        obj.DocId = Convert.ToInt64(ds.Tables[0].Rows[i]["DocId"]);
+                        obj.DocDescription = Convert.ToString(ds.Tables[0].Rows[i]["DocDescription"]);
+                        obj.UnitDepartmentId = Convert.ToInt32(ds.Tables[0].Rows[i]["UDId"]);
+                        obj.UnitName = Convert.ToString(ds.Tables[0].Rows[i]["UnitName"]);
+                        obj.DepartmentName = Convert.ToString(ds.Tables[0].Rows[i]["DepartmentName"]);
+                        obj.Active = Convert.ToBoolean(ds.Tables[0].Rows[i]["Active"]);
+
+                        obj.vErrorCode = 200;
+                        obj.vErrorMsg = "Success";
+                        objResp.Add(obj);
+                        i++;
+                    }
+                }
+                else
+                {
+                    obj = new clsCompliance();
+                    obj.vErrorMsg = "Document List are not found.";
+                    objResp.Add(obj);
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.WriteLog("Function Name : Fn_Fill_UnitIDWiseDocumentList", " " + "Error Msg : " + exp.Message.ToString(), new StackTrace(exp, true));
+                obj = new clsCompliance();
+                obj.vErrorMsg = exp.Message.ToString();
+                objResp.Add(obj);
+            }
+            finally
+            {
+                Con.Close();
+            }
+            Logger.ErrorLog(JsonConvert.SerializeObject(objResp), "Response", "Fn_Fill_UnitIDWiseDocumentList");
+            return objResp;
+        }
+
+
 
     }
 }

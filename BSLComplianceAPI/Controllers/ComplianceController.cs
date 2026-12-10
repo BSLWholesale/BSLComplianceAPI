@@ -118,6 +118,16 @@ namespace BSLComplianceAPI.Controllers
         }
 
 
+        [System.Web.Http.HttpPost]
+        [System.Web.Http.Route("api/Compliance/Fn_Fill_UnitIDWiseDocumentList")]
+        public List<clsCompliance> Fn_Fill_UnitIDWiseDocumentList(clsCompliance objReq)
+        {
+            var objResp = new List<clsCompliance>();
+            objResp = _DALCompliance.Fn_Fill_UnitIDWiseDocumentList(objReq);
+            return objResp;
+        }
+
+
 
     }
 }

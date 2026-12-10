@@ -138,6 +138,8 @@ namespace BSLComplianceAPI.DAL
 
                         obj.DocId = Convert.ToInt64(ds.Tables[0].Rows[i]["DocId"]);
                         obj.DocDescription = Convert.ToString(ds.Tables[0].Rows[i]["DocDescription"]);
+                        obj.UnitName = Convert.ToString(ds.Tables[0].Rows[i]["UnitName"]);
+                        obj.DepartmentName = Convert.ToString(ds.Tables[0].Rows[i]["DepartmentName"]);
 
                         obj.vErrorCode = 200;
                         obj.vErrorMsg = "Success";

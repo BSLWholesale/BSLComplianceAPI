@@ -504,7 +504,7 @@ namespace BSLComplianceAPI.DAL
 
                 SqlCommand cmd = new SqlCommand("USP_Compliance", Con);
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@EmpId", objReq.EmpId);
+                //cmd.Parameters.AddWithValue("@EmpId", objReq.EmpId);
                 cmd.Parameters.AddWithValue("@DocValId", objReq.DocValId);
                 cmd.Parameters.AddWithValue("@QueryType", "FetchComplianceDetailsById");
 

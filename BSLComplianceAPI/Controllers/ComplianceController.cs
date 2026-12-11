@@ -128,6 +128,15 @@ namespace BSLComplianceAPI.Controllers
         }
 
 
+        [System.Web.Http.HttpPost]
+        [System.Web.Http.Route("api/Compliance/Fn_Fetch_NonCompliedDocList")]
+        public List<clsCompliance> Fn_Fetch_NonCompliedDocList(clsCompliance objReq)
+        {
+            var objResp = new List<clsCompliance>();
+            objResp = _DALCompliance.Fn_Fetch_NonCompliedDocList(objReq);
+            return objResp;
+        }
+
 
     }
 }

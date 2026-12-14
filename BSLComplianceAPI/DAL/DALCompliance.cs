@@ -114,8 +114,8 @@ namespace BSLComplianceAPI.DAL
                     cmd.Parameters.AddWithValue("@ValidityFreq", objReq.ValidityFreq);
                     cmd.Parameters.AddWithValue("@Applicable", objReq.ComplianceApplicable);
                     cmd.Parameters.AddWithValue("@ApplyReminder", objReq.ApplyReminder);
-                    cmd.Parameters.AddWithValue("@ResponsibleEmpld", objReq.ResponsibleEmpld);                    
-                    cmd.Parameters.AddWithValue("@HandleBy", objReq.HandleBy);                    
+                    cmd.Parameters.AddWithValue("@ResponsibleEmpld", objReq.ResponsibleEmpld);
+                    cmd.Parameters.AddWithValue("@HandleBy", objReq.HandleBy);
                     cmd.Parameters.AddWithValue("@L1EmpID", objReq.L1EmpID);
                     cmd.Parameters.AddWithValue("@L2EmpID", objReq.L2EmpID);
                     cmd.Parameters.AddWithValue("@DocRemarks", objReq.DocRemarks);
@@ -598,9 +598,9 @@ namespace BSLComplianceAPI.DAL
                     var obj = new clsDashboardComplianceCount();
                     obj.vErrorMsg = "No Count Found.";
                     objResp.Add(obj);
-                }                
+                }
             }
-            catch(Exception exp)
+            catch (Exception exp)
             {
                 Logger.WriteLog("Function Name : Fn_Get_DashboardComplianceDaysRemainCount", " " + "Error Msg : " + exp.Message.ToString(), new StackTrace(exp, true));
                 var obj = new clsDashboardComplianceCount();
@@ -669,7 +669,7 @@ namespace BSLComplianceAPI.DAL
                         obj.ApplyReminder = Convert.ToBoolean(ds.Tables[0].Rows[i]["ApplyReminder"]);
                         obj.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[i]["ResponsibleEmpld"]);
                         obj.ResponsibleEmpName = Convert.ToString(ds.Tables[0].Rows[i]["ResponsibleEmpName"]);
-                        obj.HandleBy = Convert.ToInt32(ds.Tables[0].Rows[i]["HandleBy"]);                        
+                        obj.HandleBy = Convert.ToInt32(ds.Tables[0].Rows[i]["HandleBy"]);
                         obj.HandleByEmpName = Convert.ToString(ds.Tables[0].Rows[i]["HandleByEmpName"]);
                         obj.UnitName = Convert.ToString(ds.Tables[0].Rows[i]["UnitName"]);
                         obj.DepartmentName = Convert.ToString(ds.Tables[0].Rows[i]["DepartmentName"]);
@@ -842,6 +842,86 @@ namespace BSLComplianceAPI.DAL
             return objResp;
         }
 
+
+        public List<clsCompliance> Fn_Search_NonCompliedList(clsCompliance objReq)
+        {
+            var objResp = new List<clsCompliance>();
+            var obj = new clsCompliance();
+            Logger.ErrorLog(JsonConvert.SerializeObject(objReq), "Request", "Fn_Search_NonCompliedList");
+            try
+            {
+                if (Con.State == ConnectionState.Broken)
+                { Con.Close(); }
+                if (Con.State == ConnectionState.Closed)
+                { Con.Open(); }
+
+                SqlCommand cmd = new SqlCommand("USP_Compliance", Con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@EmpId", objReq.EmpId);
+                cmd.Parameters.AddWithValue("@SearchKeyword", objReq.SearchKeyword);
+                if (!String.IsNullOrWhiteSpace(objReq.SearchKeyword))
+                {
+                    cmd.Parameters.AddWithValue("@QueryType", "SearchNonCompliedDocNoDesc");
+                }
+                else
+                {
+                    cmd.Parameters.AddWithValue("@QueryType", "FetchNonCompliedDocList");
+                }
+
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                DataSet ds = new DataSet();
+                da.Fill(ds);
+
+                int i = 0;
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    while (ds.Tables[0].Rows.Count > i)
+                    {
+                        obj = new clsCompliance();
+                        obj.DocValId = Convert.ToInt64(ds.Tables[0].Rows[i]["DValId"]);
+                        obj.DocId = Convert.ToInt64(ds.Tables[0].Rows[i]["DocId"]);
+                        obj.DocDescription = Convert.ToString(ds.Tables[0].Rows[i]["DocDescription"]);
+                        obj.DocNo = Convert.ToString(ds.Tables[0].Rows[i]["DocNo"]);
+                        obj.IssueDate = Convert.ToString(ds.Tables[0].Rows[i]["IssueDate"]);
+                        obj.ValidityDate = Convert.ToString(ds.Tables[0].Rows[i]["ValidityDate"]);
+                        obj.ValidityFreq = Convert.ToString(ds.Tables[0].Rows[i]["ValidityFreq"]);
+                        obj.ComplianceApplicable = Convert.ToBoolean(ds.Tables[0].Rows[i]["Applicable"]);
+                        obj.ApplyReminder = Convert.ToBoolean(ds.Tables[0].Rows[i]["ApplyReminder"]);
+                        obj.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[i]["ResponsibleEmpld"]);
+                        obj.ResponsibleEmpName = Convert.ToString(ds.Tables[0].Rows[i]["ResponsibleEmpName"]);
+                        obj.HandleBy = Convert.ToInt32(ds.Tables[0].Rows[i]["HandleBy"]);
+                        obj.HandleByEmpName = Convert.ToString(ds.Tables[0].Rows[i]["HandleByEmpName"]);
+                        obj.UnitName = Convert.ToString(ds.Tables[0].Rows[i]["UnitName"]);
+                        obj.DepartmentName = Convert.ToString(ds.Tables[0].Rows[i]["DepartmentName"]);
+                        obj.NoofDaysRemain = Convert.ToInt32(ds.Tables[0].Rows[i]["NoOfDaysRemain"]);
+
+                        obj.vErrorCode = 200;
+                        obj.vErrorMsg = "Success";
+                        objResp.Add(obj);
+                        i++;
+                    }
+                }
+                else
+                {
+                    obj.vErrorCode = 404;
+                    obj.vErrorMsg = "Non Complied Records are not found";
+                    objResp.Add(obj);
+                }
+            }
+            catch (Exception exp)
+            {
+                obj.vErrorCode = 500;
+                Logger.WriteLog("Function Name : Fn_Search_NonCompliedList", " " + "Error Msg : " + exp.Message.ToString(), new StackTrace(exp, true));
+                obj.vErrorMsg = exp.Message.ToString();
+                objResp.Add(obj);
+            }
+            finally
+            {
+                Con.Close();
+            }
+            Logger.ErrorLog(JsonConvert.SerializeObject(objResp), "Response", "Fn_Search_NonCompliedList");
+            return objResp;
+        }
 
 
 

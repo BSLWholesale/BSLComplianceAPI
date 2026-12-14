@@ -138,5 +138,15 @@ namespace BSLComplianceAPI.Controllers
         }
 
 
+        [System.Web.Http.HttpPost]
+        [System.Web.Http.Route("api/Compliance/Fn_Search_NonCompliedList")]
+        public List<clsCompliance> Fn_Search_NonCompliedList(clsCompliance objReq)
+        {
+            var objResp = new List<clsCompliance>();
+            objResp = _DALCompliance.Fn_Search_NonCompliedList(objReq);
+            return objResp;
+        }
+
+
     }
 }

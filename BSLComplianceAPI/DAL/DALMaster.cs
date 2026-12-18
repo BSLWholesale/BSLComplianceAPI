@@ -31,6 +31,7 @@ namespace BSLComplianceAPI.DAL
 
                 SqlCommand cmd = new SqlCommand("USP_Master", Con);
                 cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@EmpId", objReq.EmpId);
                 cmd.Parameters.AddWithValue("@QueryType", "FetchDocumentsList");
 
                 SqlDataAdapter da = new SqlDataAdapter(cmd);

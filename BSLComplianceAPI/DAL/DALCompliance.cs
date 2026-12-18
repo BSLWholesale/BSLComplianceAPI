@@ -114,7 +114,7 @@ namespace BSLComplianceAPI.DAL
                     cmd.Parameters.AddWithValue("@ValidityFreq", objReq.ValidityFreq);
                     cmd.Parameters.AddWithValue("@Applicable", objReq.ComplianceApplicable);
                     cmd.Parameters.AddWithValue("@ApplyReminder", objReq.ApplyReminder);
-                    cmd.Parameters.AddWithValue("@ResponsibleEmpld", objReq.ResponsibleEmpld);
+                    //cmd.Parameters.AddWithValue("@ResponsibleEmpld", objReq.ResponsibleEmpld);
                     cmd.Parameters.AddWithValue("@HandleBy", objReq.HandleBy);
                     cmd.Parameters.AddWithValue("@L1EmpID", objReq.L1EmpID);
                     cmd.Parameters.AddWithValue("@L2EmpID", objReq.L2EmpID);
@@ -186,10 +186,10 @@ namespace BSLComplianceAPI.DAL
                         obj.IssueDate = Convert.ToString(ds.Tables[0].Rows[i]["IssueDate"]);
                         obj.ValidityDate = Convert.ToString(ds.Tables[0].Rows[i]["ValidityDate"]);
                         obj.ValidityFreq = Convert.ToString(ds.Tables[0].Rows[i]["ValidityFreq"]);
-                        obj.ComplianceApplicable = Convert.ToBoolean(ds.Tables[0].Rows[i]["Applicable"]);
+                        obj.ComplianceApplicable = Convert.ToString(ds.Tables[0].Rows[i]["Applicable"]);
                         obj.ApplyReminder = Convert.ToBoolean(ds.Tables[0].Rows[i]["ApplyReminder"]);
-                        obj.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[i]["ResponsibleEmpld"]);
-                        obj.ResponsibleEmpName = Convert.ToString(ds.Tables[0].Rows[i]["ResponsibleEmpName"]);
+                        //obj.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[i]["ResponsibleEmpld"]);
+                        //obj.ResponsibleEmpName = Convert.ToString(ds.Tables[0].Rows[i]["ResponsibleEmpName"]);
                         obj.HandleBy = Convert.ToInt32(ds.Tables[0].Rows[i]["HandleBy"]);
                         obj.HandleByEmpName = Convert.ToString(ds.Tables[0].Rows[i]["HandleByEmpName"]);
                         obj.UnitName = Convert.ToString(ds.Tables[0].Rows[i]["UnitName"]);
@@ -396,10 +396,10 @@ namespace BSLComplianceAPI.DAL
                         obj.IssueDate = Convert.ToString(ds.Tables[0].Rows[i]["IssueDate"]);
                         obj.ValidityDate = Convert.ToString(ds.Tables[0].Rows[i]["ValidityDate"]);
                         obj.ValidityFreq = Convert.ToString(ds.Tables[0].Rows[i]["ValidityFreq"]);
-                        obj.ComplianceApplicable = Convert.ToBoolean(ds.Tables[0].Rows[i]["Applicable"]);
+                        obj.ComplianceApplicable = Convert.ToString(ds.Tables[0].Rows[i]["Applicable"]);
                         obj.ApplyReminder = Convert.ToBoolean(ds.Tables[0].Rows[i]["ApplyReminder"]);
-                        obj.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[i]["ResponsibleEmpld"]);
-                        obj.ResponsibleEmpName = Convert.ToString(ds.Tables[0].Rows[i]["ResponsibleEmpName"]);
+                        //obj.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[i]["ResponsibleEmpld"]);
+                        //obj.ResponsibleEmpName = Convert.ToString(ds.Tables[0].Rows[i]["ResponsibleEmpName"]);
                         obj.HandleBy = Convert.ToInt32(ds.Tables[0].Rows[i]["HandleBy"]);
                         obj.HandleByEmpName = Convert.ToString(ds.Tables[0].Rows[i]["HandleByEmpName"]);
                         obj.UnitName = Convert.ToString(ds.Tables[0].Rows[i]["UnitName"]);
@@ -450,12 +450,13 @@ namespace BSLComplianceAPI.DAL
                 SqlCommand cmd = new SqlCommand("USP_Compliance", Con);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@DocValId", objReq.DocValId);
+                cmd.Parameters.AddWithValue("@DocNo", objReq.DocNo);
                 cmd.Parameters.AddWithValue("@IssueDate", objReq.IssueDate);
                 cmd.Parameters.AddWithValue("@ValidityDate", objReq.ValidityDate);
                 cmd.Parameters.AddWithValue("@ValidityFreq", objReq.ValidityFreq);
                 cmd.Parameters.AddWithValue("@Applicable", objReq.ComplianceApplicable);
                 cmd.Parameters.AddWithValue("@ApplyReminder", objReq.ApplyReminder);
-                cmd.Parameters.AddWithValue("@ResponsibleEmpld", objReq.ResponsibleEmpld);
+                //cmd.Parameters.AddWithValue("@ResponsibleEmpld", objReq.ResponsibleEmpld);
                 cmd.Parameters.AddWithValue("@HandleBy", objReq.HandleBy);
                 cmd.Parameters.AddWithValue("@L1EmpID", objReq.L1EmpID);
                 cmd.Parameters.AddWithValue("@L2EmpID", objReq.L2EmpID);
@@ -494,7 +495,7 @@ namespace BSLComplianceAPI.DAL
         public clsCompliance Fn_Fetch_ComplianceDetailsById(clsCompliance objReq)
         {
             var objResp = new clsCompliance();
-            Logger.ErrorLog(JsonConvert.SerializeObject(objReq), "Response", "Fn_Fetch_ComplianceDetailsById");
+            Logger.ErrorLog(JsonConvert.SerializeObject(objReq), "Request", "Fn_Fetch_ComplianceDetailsById");
             try
             {
                 if (Con.State == ConnectionState.Broken)
@@ -524,9 +525,9 @@ namespace BSLComplianceAPI.DAL
                     objResp.IssueDate = Convert.ToString(ds.Tables[0].Rows[0]["IssueDate"]);
                     objResp.ValidityDate = Convert.ToString(ds.Tables[0].Rows[0]["ValidityDate"]);
                     objResp.ValidityFreq = Convert.ToString(ds.Tables[0].Rows[0]["ValidityFreq"]);
-                    objResp.ComplianceApplicable = Convert.ToBoolean(ds.Tables[0].Rows[0]["Applicable"]);
+                    objResp.ComplianceApplicable = Convert.ToString(ds.Tables[0].Rows[0]["Applicable"]);
                     objResp.ApplyReminder = Convert.ToBoolean(ds.Tables[0].Rows[0]["ApplyReminder"]);
-                    objResp.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[0]["ResponsibleEmpld"]);
+                    //objResp.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[0]["ResponsibleEmpld"]);
                     //objResp.ResponsibleEmpName = Convert.ToString(ds.Tables[0].Rows[0]["ResponsibleEmpName"]);
                     objResp.HandleBy = Convert.ToInt32(ds.Tables[0].Rows[0]["HandleBy"]);
                     //objResp.HandleByEmpName = Convert.ToString(ds.Tables[0].Rows[0]["HandleByEmpName"]);
@@ -585,8 +586,15 @@ namespace BSLComplianceAPI.DAL
                     while (ds.Tables[0].Rows.Count > i)
                     {
                         var obj = new clsDashboardComplianceCount();
-                        obj.Description = Convert.ToString(ds.Tables[0].Rows[i]["Description"]);
-                        obj.DaysRemain = Convert.ToInt32(ds.Tables[0].Rows[i]["DaysRemain"]);
+
+                        obj.UnitName = Convert.ToString(ds.Tables[0].Rows[i]["UnitName"]);
+                        obj.DepartmentName = Convert.ToString(ds.Tables[0].Rows[i]["DepartmentName"]);
+                        obj.SevenDaysRemainCount = Convert.ToInt32(ds.Tables[0].Rows[i]["7DaysRemain"]);
+                        obj.ThirtyDaysRemainCount = Convert.ToInt32(ds.Tables[0].Rows[i]["30DaysRemain"]);
+                        obj.TillValidCount = Convert.ToInt32(ds.Tables[0].Rows[i]["ValidTill"]);
+                        //obj.Description = Convert.ToString(ds.Tables[0].Rows[i]["Description"]);
+                        //obj.DaysRemain = Convert.ToInt32(ds.Tables[0].Rows[i]["DaysRemain"]);
+                        
                         obj.vErrorCode = 200;
                         obj.vErrorMsg = "Success";
                         objResp.Add(obj);
@@ -665,10 +673,10 @@ namespace BSLComplianceAPI.DAL
                         obj.IssueDate = Convert.ToString(ds.Tables[0].Rows[i]["IssueDate"]);
                         obj.ValidityDate = Convert.ToString(ds.Tables[0].Rows[i]["ValidityDate"]);
                         obj.ValidityFreq = Convert.ToString(ds.Tables[0].Rows[i]["ValidityFreq"]);
-                        obj.ComplianceApplicable = Convert.ToBoolean(ds.Tables[0].Rows[i]["Applicable"]);
+                        obj.ComplianceApplicable = Convert.ToString(ds.Tables[0].Rows[i]["Applicable"]);
                         obj.ApplyReminder = Convert.ToBoolean(ds.Tables[0].Rows[i]["ApplyReminder"]);
-                        obj.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[i]["ResponsibleEmpld"]);
-                        obj.ResponsibleEmpName = Convert.ToString(ds.Tables[0].Rows[i]["ResponsibleEmpName"]);
+                        //obj.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[i]["ResponsibleEmpld"]);
+                        //obj.ResponsibleEmpName = Convert.ToString(ds.Tables[0].Rows[i]["ResponsibleEmpName"]);
                         obj.HandleBy = Convert.ToInt32(ds.Tables[0].Rows[i]["HandleBy"]);
                         obj.HandleByEmpName = Convert.ToString(ds.Tables[0].Rows[i]["HandleByEmpName"]);
                         obj.UnitName = Convert.ToString(ds.Tables[0].Rows[i]["UnitName"]);
@@ -804,10 +812,10 @@ namespace BSLComplianceAPI.DAL
                         obj.IssueDate = Convert.ToString(ds.Tables[0].Rows[i]["IssueDate"]);
                         obj.ValidityDate = Convert.ToString(ds.Tables[0].Rows[i]["ValidityDate"]);
                         obj.ValidityFreq = Convert.ToString(ds.Tables[0].Rows[i]["ValidityFreq"]);
-                        obj.ComplianceApplicable = Convert.ToBoolean(ds.Tables[0].Rows[i]["Applicable"]);
+                        obj.ComplianceApplicable = Convert.ToString(ds.Tables[0].Rows[i]["Applicable"]);
                         obj.ApplyReminder = Convert.ToBoolean(ds.Tables[0].Rows[i]["ApplyReminder"]);
-                        obj.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[i]["ResponsibleEmpld"]);
-                        obj.ResponsibleEmpName = Convert.ToString(ds.Tables[0].Rows[i]["ResponsibleEmpName"]);
+                        //obj.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[i]["ResponsibleEmpld"]);
+                        //obj.ResponsibleEmpName = Convert.ToString(ds.Tables[0].Rows[i]["ResponsibleEmpName"]);
                         obj.HandleBy = Convert.ToInt32(ds.Tables[0].Rows[i]["HandleBy"]);
                         obj.HandleByEmpName = Convert.ToString(ds.Tables[0].Rows[i]["HandleByEmpName"]);
                         obj.UnitName = Convert.ToString(ds.Tables[0].Rows[i]["UnitName"]);
@@ -885,7 +893,7 @@ namespace BSLComplianceAPI.DAL
                         obj.IssueDate = Convert.ToString(ds.Tables[0].Rows[i]["IssueDate"]);
                         obj.ValidityDate = Convert.ToString(ds.Tables[0].Rows[i]["ValidityDate"]);
                         obj.ValidityFreq = Convert.ToString(ds.Tables[0].Rows[i]["ValidityFreq"]);
-                        obj.ComplianceApplicable = Convert.ToBoolean(ds.Tables[0].Rows[i]["Applicable"]);
+                        obj.ComplianceApplicable = Convert.ToString(ds.Tables[0].Rows[i]["Applicable"]);
                         obj.ApplyReminder = Convert.ToBoolean(ds.Tables[0].Rows[i]["ApplyReminder"]);
                         obj.ResponsibleEmpld = Convert.ToInt32(ds.Tables[0].Rows[i]["ResponsibleEmpld"]);
                         obj.ResponsibleEmpName = Convert.ToString(ds.Tables[0].Rows[i]["ResponsibleEmpName"]);
@@ -922,6 +930,60 @@ namespace BSLComplianceAPI.DAL
             Logger.ErrorLog(JsonConvert.SerializeObject(objResp), "Response", "Fn_Search_NonCompliedList");
             return objResp;
         }
+
+
+
+        public clsCompliance Fn_Fetch_UnitDepartmentWiseL1L2(clsCompliance objReq)
+        {
+            var objResp = new clsCompliance();
+            Logger.ErrorLog(JsonConvert.SerializeObject(objReq), "Request", "Fn_Fetch_UnitDepartmentWiseL1L2");
+            try
+            {
+                if (Con.State == ConnectionState.Broken)
+                { Con.Close(); }
+                if (Con.State == ConnectionState.Closed)
+                { Con.Open(); }
+
+                SqlCommand cmd = new SqlCommand("USP_Compliance", Con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@UDId", objReq.UnitDepartmentId);
+                cmd.Parameters.AddWithValue("@DepartmentName", objReq.DepartmentName);
+                cmd.Parameters.AddWithValue("@QueryType", "FetchUnitDeptWiseL1L2EmpID");
+
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                DataSet ds = new DataSet();
+                da.Fill(ds);
+
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    objResp.L1EmpID = Convert.ToInt32(ds.Tables[0].Rows[0]["L1EmpId"]);
+                    objResp.L1EmpName = Convert.ToString(ds.Tables[0].Rows[0]["L1EmpName"]);
+                    objResp.L2EmpID = Convert.ToInt32(ds.Tables[0].Rows[0]["L2EmpId"]);
+                    objResp.L2EmpName = Convert.ToString(ds.Tables[0].Rows[0]["L2EmpName"]);
+
+                    objResp.vErrorCode = 200;
+                    objResp.vErrorMsg = "Success";
+                }
+                else
+                {
+                    objResp.vErrorCode = 400;
+                    objResp.vErrorMsg = "L1 and L2 Employee ID are not mapped";
+                }
+            }
+            catch (Exception exp)
+            {
+                objResp.vErrorCode = 500;
+                Logger.WriteLog("Function Name : Fn_Fetch_UnitDepartmentWiseL1L2", " " + "Error Msg : " + exp.Message.ToString(), new StackTrace(exp, true));
+                objResp.vErrorMsg = exp.Message.ToString();
+            }
+            finally
+            {
+                Con.Close();
+            }
+            Logger.ErrorLog(JsonConvert.SerializeObject(objResp), "Response", "Fn_Fetch_UnitDepartmentWiseL1L2");
+            return objResp;
+        }
+
 
 
 

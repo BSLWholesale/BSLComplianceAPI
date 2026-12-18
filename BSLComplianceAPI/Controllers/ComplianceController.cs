@@ -148,5 +148,16 @@ namespace BSLComplianceAPI.Controllers
         }
 
 
+        [System.Web.Http.HttpPost]
+        [System.Web.Http.Route("api/Compliance/Fn_Fetch_UnitDepartmentWiseL1L2")]
+        public clsCompliance Fn_Fetch_UnitDepartmentWiseL1L2(clsCompliance objReq)
+        {
+            var objResp = new clsCompliance();
+            objResp = _DALCompliance.Fn_Fetch_UnitDepartmentWiseL1L2(objReq);
+            return objResp;
+        }
+
+
+
     }
 }

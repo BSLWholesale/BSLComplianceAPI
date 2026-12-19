@@ -458,8 +458,8 @@ namespace BSLComplianceAPI.DAL
                 cmd.Parameters.AddWithValue("@ApplyReminder", objReq.ApplyReminder);
                 //cmd.Parameters.AddWithValue("@ResponsibleEmpld", objReq.ResponsibleEmpld);
                 cmd.Parameters.AddWithValue("@HandleBy", objReq.HandleBy);
-                cmd.Parameters.AddWithValue("@L1EmpID", objReq.L1EmpID);
-                cmd.Parameters.AddWithValue("@L2EmpID", objReq.L2EmpID);
+                //cmd.Parameters.AddWithValue("@L1EmpID", objReq.L1EmpID);
+                //cmd.Parameters.AddWithValue("@L2EmpID", objReq.L2EmpID);
                 cmd.Parameters.AddWithValue("@DocRemarks", objReq.DocRemarks);
                 cmd.Parameters.AddWithValue("@ModifiedBy", objReq.ModifiedBy);
                 cmd.Parameters.AddWithValue("@QueryType", "UpdateComplianceDetails");
@@ -536,6 +536,8 @@ namespace BSLComplianceAPI.DAL
                     objResp.DocRemarks = Convert.ToString(ds.Tables[0].Rows[0]["DocRemarks"]);
                     objResp.LastAlertCreated = Convert.ToString(ds.Tables[0].Rows[0]["LastAlertCreated"]);
                     objResp.CreatedByName = Convert.ToString(ds.Tables[0].Rows[0]["CreatedByName"]);
+                    objResp.L1EmpName = Convert.ToString(ds.Tables[0].Rows[0]["L1EmpName"]);
+                    objResp.L2EmpName = Convert.ToString(ds.Tables[0].Rows[0]["L2EmpName"]);
 
                     objResp.vErrorCode = 200;
                     objResp.vErrorMsg = "Success";
